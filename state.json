@@ -110,6 +110,7 @@
       "http://saguaroastro.org/sac-downloads/": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
       "http://www.saguaroastro.org/sac-downloads/": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
       "https://armchairastronautics.blogspot.com/p/local-group.html": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
+      "https://armchairastronautics.blogspot.com/p/milky-way-halo.html": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
       "https://doi.org/10.1134/S1063772917010085": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
       "https://doi.org/10.1134/S1063773712050015": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
       "https://doi.org/10.17487/RFC7946": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
@@ -118,7 +119,8 @@
       "https://github.com/Stellarium/stellarium/tree/master/skycultures/chinese": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
       "https://github.com/ofrohn/d3-celestial/": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487",
       "https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx": "900f2e333d2c8bb5df0605786c948bef7e6f498bdbc92f579e0d419806421487"
-    }
+    },
+    "https://dieghernan.github.io/celestial_data/subscribe/": {}
   },
   "version": 2
 }
