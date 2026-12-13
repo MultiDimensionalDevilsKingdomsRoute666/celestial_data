@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-06 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,6 +65,8 @@
         ]
       }
     </script>
+    <link rel="preload" href="https://dieghernan.github.io/celestial_data/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
+          crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
@@ -74,7 +76,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
-    <link rel="stylesheet" href="https://dieghernan.github.io/celestial_data/assets/css/main.css">
+    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/celestial_data/assets/css/main.css">
     <link rel="stylesheet" href="https://dieghernan.github.io/celestial_data/assets/css/custom.css">
     <link rel="describedby" type="text/plain" href="/celestial_data/llms.txt">
 
@@ -136,7 +138,8 @@
           <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
-          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="More">
             <div class="drawer-header">
               <h2 class="drawer-title" id="primary-menu-title"><span>Celestial Data</span></h2>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
@@ -161,42 +164,52 @@
                   </div>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="https://github.com/dieghernan/celestial_data"><span><i class="fab fa-github me-1" aria-hidden="true"></i><span class="lg:d-none">GitHub</span><span class="visually-hidden">GitHub repo of this project</span></span></a>
+                  <a class="nav-link" href="https://github.com/dieghernan/celestial_data"><span><i class="bi bi-github me-1" aria-hidden="true"></i><span class="lg:d-none">GitHub</span><span class="visually-hidden">GitHub repo of this project</span></span></a>
                 </li>
               </ul>
             </div>
           </dialog>
         </div>
       </nav>
-      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+      <dialog class="dialog dialog-lg dialog-scrollable sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
         <div class="dialog-header">
           <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
           <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
         </div>
         <div class="dialog-body">
-          <div class="chulapa-search" data-chulapa-search="minisearch" data-mode="dialog"
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-status-suggested="Suggested results"
+               data-status-none="No results for “%query%”"
+               data-status-one="1 result"
+               data-status-other="%count% results"
+               data-status-unavailable="Search is not available right now."
                data-index="/celestial_data/assets/search.json"
                data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
             <form role="search" action="/celestial_data/search" method="get">
               <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
-              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+              <label class="form-control form-adorn">
+                <div class="form-adorn-icon" aria-hidden="true">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                </div>
+                <input class="form-ghost" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
                      autocomplete="off" spellcheck="false" autofocus>
+              </label>
             </form>
             <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
-            <ol class="chulapa-search-results list-unstyled mb-0" aria-label="Search results"></ol>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
             <p class="chulapa-search-all mb-0" hidden><a href="/celestial_data/search">See all results</a></p>
-            <p class="chulapa-search-attribution small fg-2 mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
           </div>
         </div>
       </dialog>
     </header>
     <main class="h-entry" id="chulapa-content" tabindex="-1">
-      <a class="u-url" href="https://dieghernan.github.io/celestial_data/datasets/constellations.bounds.cn/" hidden></a>
-      <img class="u-photo u-featured" src="https://dieghernan.github.io/celestial_data/assets/img/social-preview.jpg" alt="" hidden>
+      <a class="u-url" href="https://dieghernan.github.io/celestial_data/datasets/constellations.bounds.cn/" hidden>https://dieghernan.github.io/celestial_data/datasets/constellations.bounds.cn/</a>
+      <data class="u-photo u-featured" value="https://dieghernan.github.io/celestial_data/assets/img/social-preview.jpg" hidden></data>
       <span class="p-author h-card" hidden>
         <span class="p-name">dieghernan</span>
         <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
-        <img class="u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt="">
+        <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
         <span class="p-region">Madrid, Spain</span>
       </span>
       <header class="chulapa-header text-center">
@@ -212,11 +225,11 @@
       <div class="container">
         <div class="row my-1 small">
           <div class="col lg:col-8 lg:offset-2">
-            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+            <nav class="chulapa-breadcrumb" aria-label="Breadcrumb">
               <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/celestial_data/datasets">Datasets</a></li>
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
-                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/celestial_data/datasets/constellations.bounds.cn/">Chinese constellation regions</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/celestial_data/datasets/constellations.bounds.cn/"><span>Chinese constellation regions</span></a></li>
               </ol>
             </nav>
           </div>
@@ -241,7 +254,9 @@
   </div>
 </section>
 
-<p class="mt-3">These are J2000 celestial coordinates encoded as geographic geometries for use in GIS software. They do not describe locations on Earth or the current sky above an observer. Minified GeoJSON removes whitespace; it does not simplify geometry.</p><h2 class="h5 mt-4" id="dataset-preview" aria-label="Preview">Preview<a href="#dataset-preview" class="chulapa-heading-anchor" title="Permalink to Preview"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Preview</span></a></h2>
+<p class="mt-3">These are J2000 celestial coordinates encoded as geographic geometries for use in GIS software. They do not describe locations on Earth or the current sky above an observer. Minified GeoJSON removes whitespace; it does not simplify geometry.</p>
+
+<h2 class="h5 mt-4" id="dataset-preview" aria-label="Preview">Preview<a href="#dataset-preview" class="chulapa-heading-anchor" title="Permalink to Preview"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Preview</span></a></h2>
 <p id="preview-help" class="small">The map loads when it scrolls into view. The geographic background is a visual reference, not the night sky above your location. Use the map's zoom buttons or focus the map to pan with the arrow keys and zoom with + and −.</p>
 <p><button id="preview-reset" class="btn-solid theme-secondary mb-3" type="button">Reset view</button></p>
 <p id="preview-status" role="status" aria-live="polite" aria-atomic="true">The interactive preview requires JavaScript.</p>
@@ -268,46 +283,52 @@
                 <button class="btn-icon btn-sm" type="button" data-bs-target="#chulapa-related" data-bs-slide="next" aria-label="Next related articles"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
               </div>
             </div>
-            <ul class="carousel-inner list-unstyled mb-0">
+            <ul class="carousel-inner list-unstyled mb-0 gap-5">
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
-                  <div class="card-body">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/celestial_data/datasets/constellations.bounds/">Constellation regions</a></p>
+                    <p class="card-text small mb-0">Polygon regions for constellations in the J2000 celestial reference, with identifiers, names and display ranks from d3-celestial. Available as GeoJSON...</p>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
-                  <div class="card-body">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/celestial_data/datasets/constellations.borders.cn/">Chinese constellation borders</a></p>
+                    <p class="card-text small mb-0">Line geometries tracing borders in the traditional Chinese constellation data from d3-celestial, with identifiers for adjacent regions. The J2000 celestial...</p>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
-                  <div class="card-body">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/celestial_data/datasets/constellations/">Constellation labels</a></p>
+                    <p class="card-text small mb-0">Constellation label positions in the J2000 celestial reference, with identifiers, multilingual names and display attributes from d3-celestial. GeoJSON and GeoPackage...</p>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
-                  <div class="card-body">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/celestial_data/datasets/constellations.lines.cn/">Chinese constellation lines</a></p>
+                    <p class="card-text small mb-0">Line patterns illustrating traditional Chinese constellation figures in the J2000 celestial reference, with identifiers, names and English labels. Available as...</p>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
-                  <div class="card-body">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/celestial_data/datasets/constellations.cn/">Chinese constellation labels</a></p>
+                    <p class="card-text small mb-0">Label positions for traditional Chinese constellations in the J2000 celestial reference, with Chinese names, English translations, pinyin and display attributes....</p>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
-                  <div class="card-body">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/celestial_data/datasets/constellations.borders/">Constellation borders</a></p>
+                    <p class="card-text small mb-0">Line geometries tracing constellation borders in the J2000 celestial reference, with identifiers for adjacent regions. Derived from d3-celestial and distributed...</p>
                   </div>
                 </div>
               </li>
@@ -319,23 +340,26 @@
       </div>
     </main>
 
-    <footer class="chulapa-footer mt-auto py-3">
-      <div class="container text-center">
+    <footer class="chulapa-footer mt-auto py-6">
+      <div class="container d-flex flex-column gap-5 text-center">
         <nav aria-label="Footer links">
-          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-3 mb-2">
-            <li><a class="d-flex" href="https://dieghernan.github.io/" title="Blog" aria-label="Blog"><i class="fas fa-blog fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://stackoverflow.com/users/7877917/dieghernan" title="Stack Overflow" aria-label="Stack Overflow"><i class="fab fa-stack-overflow fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://commons.wikimedia.org/wiki/Special:ListFiles?limit=50&amp;user=dieghernan84" title="WikiCommons" aria-label="WikiCommons"><i class="fab fa-wikipedia-w fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://github.com/dieghernan/" title="GitHub" aria-label="GitHub"><i class="fab fa-github fs-xl" aria-hidden="true"></i></a></li>
+          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
+            <li><a class="d-flex" href="https://dieghernan.github.io/" title="Blog" aria-label="Blog"><i class="bi bi-journal-text fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://github.com/dieghernan/" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://x.com/dhernangomez" title="Twitter/X" aria-label="Twitter/X"><i class="bi bi-twitter-x fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://fosstodon.org/@dhernangomez" title="Mastodon" aria-label="Mastodon"><i class="bi bi-mastodon fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://bsky.app/profile/dieghernan.bsky.social" title="Bluesky" aria-label="Bluesky"><i class="bi bi-bluesky fs-xl" aria-hidden="true"></i></a></li>
           </ul>
         </nav>
-        <p class="mt-2 mb-3">
-          &copy; 2026 dieghernan
-        </p>
-        <!-- Theme attribution -->
-        <p class="chulapa-footer-brand mb-0">
-          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
-        </p>
+        <div class="d-flex flex-column gap-3">
+          <p class="mb-0">
+            &copy; 2026 dieghernan
+          </p>
+          <!-- Theme attribution -->
+          <p class="chulapa-footer-brand mb-0">
+            Powered by <a href="https://dieghernan.github.io/chulapa2/" lang="en"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+          </p>
+        </div>
       </div>
     </footer>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
